@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Análise Financeira Completa</title>
+    <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 2em; line-height: 1.8; color: #333; background-color: #f0f8f0; }
+        .container { max-width: 1200px; margin: 1em auto; padding: 2em; background: #fff; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); text-align: center; }
+        h1 { font-size: 2.5em; color: #2e8b57; text-align: center; margin-bottom: 0.5em; }
+        h2 { font-size: 1.8em; color: #388e3c; border-bottom: 2px solid #e0f2e0; padding-bottom: 0.5em; margin-top: 0em; text-align: left; }
+        h3 { font-size: 1.4em; color: #558b2f; margin-top: 1.5em; text-align: left; }
+        p { font-size: 1.1em; text-align: left; }
+        .section { margin-bottom: 1.5em; padding: 2em; background: #f8fff8; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+        ul { list-style-type: none; padding: 0; text-align: left; }
+        li { font-size: 1.1em; background: #e6f7e6; margin-bottom: 0.7em; padding: 1em; border-radius: 6px; border-left: 5px solid #4caf50; transition: transform 0.2s; }
+        li:hover { transform: translateX(5px); }
+        .highlight { font-weight: bold; color: #d32f2f; }
+        .chart-container { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; }
+        .chart { margin: 1em; }
+        .logo-container { text-align: center; margin-bottom: 2em; }
+        .logo { max-width: 250px; height: auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1em; text-align: left; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #4caf50; color: white; }
+        tr:hover { background-color: #f1f1f1; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo-container">
+           <img src="data:image/png;base64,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" alt="Logo da Empresa" class="logo">
+        </div>
+        <div style="text-align: center;">
+            <h1 style="color: #388e3c; font-size: 2em; margin-bottom: 0;">CLIENTE JOVANI MINUZI - FAZENDA MINUZI</h1>
+        </div>
+
+        <hr style="border: 1px solid #e0f2e0; margin: 2em 0;">
+        
+        <div class="section">
+            <h2>Resumo Executivo</h2>
+            <p>A análise consolidada dos dados financeiros de 2025, mostra que o custo total de despesas até o momento foi de <span class="highlight">R$ 1.087.804,77</span>, com os maiores picos em <strong>Insumos Agrícolas</strong> e <strong>Salários</strong>. Apesar das despesas, o período teve receitas agrícolas que totalizaram <span class="highlight">R$ 4.094.770,00</span>, resultando em um saldo final de <span class="highlight">R$ 4.280.770,58</span>. 
+Precisamos integrar os registros operacionais e financeiros, garantindo um controle mais preciso de cada gasto. Isso permite ter uma visão detalhada, tomar decisões estratégicas mais informadas e otimizar custos em áreas-chave.</p>
+        </div>
+
+        <div class="section">
+            <h2>Análise de Fluxo de Caixa Anual (2025)</h2>
+            <p>A análise do fluxo de caixa de 2025 revela um total de receitas de <span class="highlight">R$ 4.094.770,00</span> e um total de despesas de <span class="highlight">R$ 1.087.804,77</span>. O saldo final do período é de <span class="highlight">R$ 4.280.770,58</span>.</p>
+            <p>Os maiores gastos estão concentrados nas seguintes categorias:</p>
+            <ul>
+                <li><strong>Insumos Agrícolas:</strong> R$ 898.309,95</li>
+                <li><strong>Financiamento:</strong> R$ 60.842,00</li>
+                <li><strong>Salários:</strong> R$ 44.222,46</li>
+                <li><strong>Manutenção de Máquinas:</strong> R$ 40.520,00</li>
+                <li><strong>Despesas Diversas:</strong> R$ 3.332,00</li>
+            </ul>
+            <div class="chart-container">
+                <div class="section chart">
+                    <h2>Distribuição de Despesas por Categoria</h2>
+                    <p>O gráfico de pizza abaixo mostra de forma clara a proporção de cada categoria de despesa. Para ver o valor e a porcentagem, basta passar o mouse sobre cada fatia.</p>
+                    <div id="pie_chart_fluxo"></div>
+                </div>
+            </div>
+            <div class="chart-container">
+                <div class="section chart">
+                    <h2>Despesas Mensais</h2>
+                    <p>O gráfico de barras visualiza o total de despesas ao longo dos meses de 2025. Isso ajuda a identificar sazonalidades e períodos de maior necessidade de capital.</p>
+                    <div id="bar_chart_expenses"></div>
+                </div>
+                <div class="section chart">
+                    <h2>Receitas Mensais</h2>
+                    <p>Este gráfico de barras permite comparar o total de receitas ao longo dos meses, oferecendo uma visão clara do fluxo de caixa.</p>
+                    <div id="bar_chart_revenues"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Análise do Estoque de Insumos</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Subtipo</th>
+                        <th>Quantidade</th>
+                        <th>Unidade</th>
+                        <th>Valor (R$)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>MILHO</td>
+                        <td>Cultivar</td>
+                        <td>0,00</td>
+                        <td>sc 60kg</td>
+                        <td>0,00</td>
+                    </tr>
+                    <tr>
+                        <td>ATUMUS TANDER GOLD STAR</td>
+                        <td>Adjuvante</td>
+                        <td>100,00</td>
+                        <td>L</td>
+                        <td>8.500,00</td>
+                    </tr>
+                    <tr>
+                        <td>WETCIT GOLD</td>
+                        <td>Adjuvante</td>
+                        <td>1.000,00</td>
+                        <td>L</td>
+                        <td>49.000,00</td>
+                    </tr>
+                    <tr>
+                        <td>MITRION</td>
+                        <td>Fungicida</td>
+                        <td>1.060,00</td>
+                        <td>L</td>
+                        <td>270.956,67</td>
+                    </tr>
+                    <tr>
+                        <td>METRARO</td>
+                        <td>Herbicida</td>
+                        <td>2.800,00</td>
+                        <td>L</td>
+                        <td>97.216,00</td>
+                    </tr>
+                    <tr>
+                        <td>REGLONE</td>
+                        <td>Herbicida</td>
+                        <td>2.300,00</td>
+                        <td>L</td>
+                        <td>49.746,70</td>
+                    </tr>
+                    <tr>
+                        <td>ROUNDUP TRANSORB R</td>
+                        <td>Herbicida</td>
+                        <td>12.000,00</td>
+                        <td>L</td>
+                        <td>274.692,35</td>
+                    </tr>
+                    <tr>
+                        <td>LARVIN 800 WG</td>
+                        <td>Inseticida</td>
+                        <td>360,00</td>
+                        <td>kg</td>
+                        <td>64.805,14</td>
+                    </tr>
+                    <tr>
+                        <td>BRITA</td>
+                        <td>Fertilizante</td>
+                        <td>75,10</td>
+                        <td>t</td>
+                        <td>12.266,50</td>
+                    </tr>
+                    <tr>
+                        <td>CALCARIO DOLOMITICO</td>
+                        <td>Fertilizante</td>
+                        <td>575,45</td>
+                        <td>t</td>
+                        <td>117.631,09</td>
+                    </tr>
+                    <tr>
+                        <td>KCL (00-00-60)</td>
+                        <td>Fertilizante</td>
+                        <td>530,00</td>
+                        <td>t</td>
+                        <td>1.563.147,70</td>
+                    </tr>
+                    <tr>
+                        <td>SSP. GRANULADO (00-21-00)</td>
+                        <td>Fertilizante</td>
+                        <td>662,00</td>
+                        <td>t</td>
+                        <td>1.629.930,06</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="section">
+            <h2>Análise do Patrimônio da Fazenda</h2>
+            <p>O valor total do patrimônio da fazenda, que inclui máquinas, tratores e outros equipamentos, é de <span class="highlight">R$ 9.471.417,00</span>.</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tipo</th>
+                        <th>Nome</th>
+                        <th>Tipo de Máquina</th>
+                        <th>Modelo/Agrupador</th>
+                        <th>Fabricação</th>
+                        <th>Valor (R$)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Máquinas</td>
+                        <td>1550</td>
+                        <td>Colheitadeiras</td>
+                        <td>1550</td>
+                        <td>2005</td>
+                        <td>210.000,00</td>
+                    </tr>
+                    <tr>
+                        <td>Máquinas</td>
+                        <td>8295R</td>
+                        <td>Tratores</td>
+                        <td>8295R</td>
+                        <td>2019</td>
+                        <td>780.000,00</td>
+                    </tr>
+                    <tr>
+                        <td>Máquinas</td>
+                        <td>880</td>
+                        <td>Tratores</td>
+                        <td>880</td>
+                        <td>1995</td>
+                        <td>60.000,00</td>
+                    </tr>
+                    <tr>
+                        <td>Máquinas</td>
+                        <td>BH 145</td>
+                        <td>Tratores</td>
+                        <td>BH 145</td>
+                        <td>2011</td>
+                        <td>90.000,00</td>
+                    </tr>
+                    <tr>
+                        <td>Máquinas</td>
+                        <td>BM 125I</td>
+                        <td>Tratores</td>
+                        <td>BM 125I</td>
+                        <td>2008</td>
+                        <td>120.000,00</td>
+                    </tr>
+                    <tr>
+                        <td>Máquinas</td>
+                        <td>BT 210</td>
+                        <td>Tratores</td>
+                        <td>BT210</td>
+                        <td>2012</td>
+                        <td>240.000,00</td>
+                    </tr>
+                    <tr>
+                        <td>Máquinas</td>
+                        <td>CBT 2600</td>
+                        <td>Tratores</td>
+                        <td>CBT 2600</td>
+                        <td>1988</td>
+                        <td>40.000,00</td>
+                    </tr>
+                    <tr>
+                        <td>Máquinas</td>
+                        <td>EMBUTIDOURA DE GRÃOS</td>
+                        <td>Outras máquinas</td>
+                        <td>EMBUTIDOURA DE GRÃOS</td>
+                        <td>2018</td>
+                        <td>25.000,00</td>
+                    </tr>
+                    <tr>
+                        <td>Máquinas</td>
+                        <td>ESCARIFICADOR 15 HASTES</td>
+                        <td>Arados</td>
+                        <td>ESCARIFICADOR 15 HASTES</td>
+                        <td>2018</td>
+                        <td>85.000,00</td>
+                    </tr>
+                    <tr>
+                        <td>Máquinas</td>
+                        <td>ESPIGADEIRA 22 L</td>
+                        <td>Colheitadeiras</td>
+                        <td>PLATAFORMA ESPIGADEIRA 22 L</td>
+                        <td>2022</td>
+                        <td>240.000,00</td>
+                    </tr>
+                    <tr>
+                        <td>Máquinas</td>
+                        <td>EXTRATOURA DE GRÃOS</td>
+                        <td>Outras máquinas</td>
+                        <td>EXTRATOURA DE GRÃOS</td>
+                        <td>2019</td>
+                        <td>45.000,00</td>
+                    </tr>
+                    <tr>
+                        <td>Máquinas</td>
+                        <td>GRADE 32D</td>
+                        <td>Arados</td>
+                        <td>GRADE 32 D</td>
+                        <td>2008</td>
+                        <td>39.999,00</td>
+                    </tr>
+                    <tr>
+                        <td>Máquinas</td>
+                        <td>GRADE NIVELEDOURA 96D</td>
+                        <td>Arados</td>
+                        <td>NIVELADOURA 96D</td>
+                        <td>2017</td>
+                        <td>45.000,00</td>
+                    </tr>
+                    <tr>
+                        <td>Máquinas</td>
+                        <td>HERCULES 4.0</td>
+                        <td>Adubadores</td>
+                        <td>HERCULES 4.0</td>
+                        <td>2020</td>
+                        <td>1.100.000,00</td>
+                    </tr>
+                    <tr>
+                        <td>Máquinas</td>
+                        <td>LANCER 25.000</td>
+                        <td>Adubadores</td>
+                        <td>LANCER 25.000</td>
+                        <td>2024</td>
+                        <td>380.000,00</td>
+                    </tr>
+                    <tr>
+                        <td>Máquinas</td>
+                        <td>PÁ CARREGADEIRA</td>
+                        <td>Tratores</td>
+                        <td>636D</td>
+                        <td>2022</td>
+                        <td>540.000,00</td>
+                    </tr>
+                    <tr>
+                        <td>Máquinas</td>
+                        <td>PLANTADEIRA 2122</td>
+                        <td>Semeadeiras</td>
+                        <td>2122</td>
+                        <td>2019</td>
+                        <td>418,00</td>
+                    </tr>
+                    <tr>
+                        <td>Máquinas</td>
+                        <td>PLANTADEIRA 2130</td>
+                        <td>Semeadeiras</td>
+                        <td>2130</td>
+                        <td>2019</td>
+                        <td>580.000,00</td>
+                    </tr>
+                    <tr>
+                        <td>Máquinas</td>
+                        <td>PV 4630</td>
+                        <td>Pulverizadores</td>
+                        <td>PV 4630</td>
+                        <td>2012</td>
+                        <td>380.000,00</td>
+                    </tr>
+                    <tr>
+                        <td>Máquinas</td>
+                        <td>PV M4030</td>
+                        <td>Pulverizadores</td>
+                        <td>M4030</td>
+                        <td>2022</td>
+                        <td>1.317.000,00</td>
+                    </tr>
+                    <tr>
+                        <td>Máquinas</td>
+                        <td>REBOKE 24000</td>
+                        <td>Vagões</td>
+                        <td>REBOKE 24000</td>
+                        <td>2013</td>
+                        <td>85.000,00</td>
+                    </tr>
+                    <tr>
+                        <td>Máquinas</td>
+                        <td>REBOKE 26000</td>
+                        <td>Vagões</td>
+                        <td>REBOKE 26000</td>
+                        <td>2016</td>
+                        <td>90.000,00</td>
+                    </tr>
+                    <tr>
+                        <td>Máquinas</td>
+                        <td>S770</td>
+                        <td>Colheitadeiras</td>
+                        <td>S770</td>
+                        <td>2022</td>
+                        <td>1.950.000,00</td>
+                    </tr>
+                    <tr>
+                        <td>Máquinas</td>
+                        <td>STS 9770</td>
+                        <td>Colheitadeiras</td>
+                        <td>STS 9770</td>
+                        <td>2013</td>
+                        <td>950.000,00</td>
+                    </tr>
+                    <tr>
+                        <td>Máquinas</td>
+                        <td>Tanque de Água</td>
+                        <td>Vagões</td>
+                        <td>tanque 10500L</td>
+                        <td>-</td>
+                        <td>0,00</td>
+                    </tr>
+                    <tr>
+                        <td>Máquinas</td>
+                        <td>Tanque de Água</td>
+                        <td>Vagões</td>
+                        <td>tanque 6000L</td>
+                        <td>-</td>
+                        <td>0,00</td>
+                    </tr>
+                    <tr>
+                        <td>Máquinas</td>
+                        <td>VALMET 65</td>
+                        <td>Tratores</td>
+                        <td>VALMET 65</td>
+                        <td>1980</td>
+                        <td>20.000,00</td>
+                    </tr>
+                    <tr>
+                        <td>Veículos</td>
+                        <td>Bros 150</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>2011</td>
+                        <td>0,00</td>
+                    </tr>
+                    <tr>
+                        <td>Veículos</td>
+                        <td>F350</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>2014</td>
+                        <td>90.000,00</td>
+                    </tr>
+                    <tr>
+                        <td>Veículos</td>
+                        <td>FH 540</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>2012</td>
+                        <td>540.000,00</td>
+                    </tr>
+                    <tr>
+                        <td>Veículos</td>
+                        <td>Hilux Cinza</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>2022</td>
+                        <td>0,00</td>
+                    </tr>
+                    <tr>
+                        <td>Veículos</td>
+                        <td>Hilux Preta</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>2011</td>
+                        <td>0,00</td>
+                    </tr>
+                    <tr>
+                        <td>Veículos</td>
+                        <td>S10</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>2019</td>
+                        <td>120.000,00</td>
+                    </tr>
+                    <tr>
+                        <td>Silos</td>
+                        <td>Minuzi</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>0,00</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="section">
+            <h2>Estoque de Produção</h2>
+            <p>O estoque da Fazenda Minuzi tem as seguintes produções em estoque:</p>
+            <ul>
+                <li><strong>Milho</strong>
+                    <ul>
+                        <li><strong>Safra 25/25:</strong> 2.586.120,00 kg no silo Minuzi.</li>
+                    </ul>
+                </li>
+                <li><strong>Soja</strong>
+                    <ul>
+                        <li><strong>Safra 24/25:</strong> 40.260,00 kg no silo Minuzi.</li>
+                        <li><strong>Safra 25/26:</strong> -600.000,00 kg no silo Agrícola Alvorada.</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="section">
+            <h2>Desafios Operacionais e Financeiros: Identificação e Soluções</h2>
+            <h3>1. Gestão Financeira</h3>
+            <p><strong>Mapeamento Atual:</strong> Lançamentos genéricos de dados anteriores e os que chegam atualmente.</p>
+            <p><strong>Sugestão de Melhoria:</strong> Inserir todos as despesas da fazenda, vinculando o que for custo de safra, para termos um detalhamento específico das safras produzidas.</p>
+            
+            <h3>2. Controle de Abastecimento de Máquinas</h3>
+            <p><strong>Mapeamento Atual:</strong> O controle de combustível não é registrado dentro do Aegro.</p>
+            <p><strong>Sugestão de Melhoria:</strong> Realizar o registro do controle de abastecimentos por máquinas e posteriormente, fazer esse vínculo de abastecimento com os registros de atividades agrícolas. Isso permite identificar desvios e otimizar o uso do combustível. 
+<strong>Ação: Podemos criar um padrão e treinar os operários para que façam as anotações ao realizar o abastecimento das máquinas (Sugestão: formulário por QRCODE ou planilha ao lado da máquina).</strong></p>
+
+            <h3>3. Registro de Manutenção de Máquinas</h3>
+            <p><strong>Mapeamento Atual:</strong> O registro de manutenções não é registrado dentro do Aegro.</p>
+            <p><strong>Sugestão de Melhoria:</strong> Realizar o registro das manutenções por máquinas, podendo emitir alertas preventivos de revisão. Com um plano de manutenção, podemos reduzir custos com peças, aumentando a vida útil das máquinas e evitando paradas inesperadas.
+<strong>Ação: Fazer uma análise de como está as máquinas e os horímetros, para criarmos os alertas preventivos. E solicitar que seja incluído o nome da máquina nas observações de NOTA FISCAL, ao fazer a compra da peça/insumo.</strong></p>
+            
+            <h3>4. Contagem e Gestão de Estoque</h3>
+            <p><strong>Mapeamento Atual:</strong> A gestão de estoque é manual. Não há registros dentro do Aegro.</p>
+            <p><strong>Sugestão de Melhoria:</strong> Registrar a entrada e saída de insumos agrícolas em tempo real, de acordo com o uso nas atividades agrícolas. Além disso, podemos acompanhar o estoque atualizado, tendo oportunidade para que os insumos sejam comprados no momento certo e com melhores preços.
+<strong>Ação: Podemos criar um padrão e treinar os operários para que façam as anotações ao fazer o uso de um produto em estoque. (Sugestão: formulário por QRCODE ou planilha em local estratégico ao estoque de insumos).</strong></p></p>
+
+            <h3>5. Programação e Registro de Atividade Agrícola</h3>
+            <p><strong>Mapeamento Atual:</strong> O planejamento das atividades é feito em planilhas ou de forma verbal.</p>
+            <p><strong>Sugestão de Melhoria:</strong> Registrar as atividades agrícolas ou programá-las, permitindo que a equipe saiba exatamente o que precisa ser feito, garantindo o cumprimento do cronograma e o rastreamento dos custos de produção de forma precisa.
+Com esse registro das atividades agrícolas por área, podemos entender a necessidade de cada área e se teremos uma maior desigualdade na produção de cada uma delas.
+<strong>Ação: Podemos criar um padrão e treinar os operários para que façam os registros de atividades agrícolas. (Sugestão: formulário por QRCODe ou planilha em local estratégico nas máquinas; ou dar acesso ao Aegro para um funcionário que fique responsável por controlar o registro dessas informações em campo).</strong></p></p></p>
+            
+            <h3>6. Controle de Produção e Receita</h3>
+            <p><strong>Mapeamento Atual:</strong> Registrado as safras anteriores manualmente.</p>
+            <p><strong>Sugestão de Melhoria:</strong> Registrar as colheitas (produção obtida nas safras) e posteriormente o lançamentos das receitas no financeiro, dando a oportunidade de vermos os dados de indicadores de safras. Analisando talhões e produtividade total.</p>
+        </div>
+    </div>
+    <script type="text/javascript">
+        var pieSpecFluxo = {"config": {"view": {"continuousWidth": 500, "continuousHeight": 500}}, "data": {"name": "data-d751713988987e9331980363e24189ce"}, "mark": {"type": "arc", "outerRadius": 150}, "encoding": {"color": {"field": "Categoria", "title": "Categorias", "type": "nominal"}, "order": {"field": "Total_Despesas", "sort": "descending", "type": "quantitative"}, "theta": {"field": "Total_Despesas", "stack": true, "type": "quantitative"}, "tooltip": [{"field": "Categoria", "type": "nominal"}, {"field": "Total_Despesas", "format": "$,.2f", "title": "Total de Despesas", "type": "quantitative"}, {"field": "Porcentagem", "format": ".1%", "title": "Porcentagem", "type": "quantitative"}]}, "title": "Distribuição de Despesas por Categoria (2025)", "$schema": "https://vega.github.io/schema/vega-lite/v4.17.0.json", "datasets": {"data-d751713988987e9331980363e24189ce": [{"Categoria": "Outros", "Total_Despesas": 128459.1, "Porcentagem": 0.11809187313626359}, {"Categoria": "Insumos Agri\u0301colas", "Total_Despesas": 898309.95, "Porcentagem": 0.8257007212456453}, {"Categoria": "Financiamento", "Total_Despesas": 60842.0, "Porcentagem": 0.05593019808383823}, {"Categoria": "Sala\u0301rios", "Total_Despesas": 44222.46, "Porcentagem": 0.04065365511394148}]}}
+        vegaEmbed('#pie_chart_fluxo', pieSpecFluxo, { "actions": false });
+        var barSpecExpenses = {"config": {"view": {"continuousWidth": 500, "continuousHeight": 300}}, "data": {"name": "data-5f05f19b9553c8d98744c63e443eb397"}, "mark": "bar", "encoding": {"tooltip": [{"field": "M\u00eas", "title": "M\u00eas", "type": "nominal"}, {"field": "Total_Despesas", "format": "$,.2f", "title": "Total de Despesas", "type": "quantitative"}], "x": {"field": "M\u00eas", "sort": ["jan./2025", "fev./2025", "mar./2025", "abr./2025", "mai./2025", "jun./2025", "jul./2025", "ago./2025", "set./2025", "out./2025", "nov./2025", "dez./2025"], "title": "M\u00eas", "type": "nominal"}, "y": {"field": "Total_Despesas", "title": "Total de Despesas (R$)", "type": "quantitative"}}, "title": "Despesas Mensais (2025)", "$schema": "https://vega.github.io/schema/vega-lite/v4.17.0.json", "datasets": {"data-5f05f19b9553c8d98744c63e443eb397": [{"M\u00eas": "jan./2025", "Total_Despesas": 0.0}, {"M\u00eas": "fev./2025", "Total_Despesas": 0.0}, {"M\u00eas": "mar./2025", "Total_Despesas": 154659.6}, {"M\u00eas": "abr./2025", "Total_Despesas": 245485.75}, {"M\u00eas": "mai./2025", "Total_Despesas": 0.0}, {"M\u00eas": "jun./2025", "Total_Despesas": 293660.0}, {"M\u00eas": "jul./2025", "Total_Despesas": 1577.41}, {"M\u00eas": "ago./2025", "Total_Despesas": 275919.01}, {"M\u00eas": "set./2025", "Total_Despesas": 116503.0}, {"M\u00eas": "out./2025", "Total_Despesas": 0.0}, {"M\u00eas": "nov./2025", "Total_Despesas": 0.0}, {"M\u00eas": "dez./2025", "Total_Despesas": 0.0}]}}
+        vegaEmbed('#bar_chart_expenses', barSpecExpenses, { "actions": false });
+        var barSpecRevenues = {"config": {"view": {"continuousWidth": 500, "continuousHeight": 300}}, "data": {"name": "data-5d9c636f007e0c8b368723226a454848"}, "mark": {"type": "bar", "color": "#2e8b57"}, "encoding": {"tooltip": [{"field": "M\u00eas", "title": "M\u00eas", "type": "nominal"}, {"field": "Total_Receitas", "format": "$,.2f", "title": "Total de Receitas", "type": "quantitative"}], "x": {"field": "M\u00eas", "sort": ["jan./2025", "fev./2025", "mar./2025", "abr./2025", "mai./2025", "jun./2025", "jul./2025", "ago./2025", "set./2025", "out./2025", "nov./2025", "dez./2025"], "title": "M\u00eas", "type": "nominal"}, "y": {"field": "Total_Receitas", "title": "Total de Receitas (R$)", "type": "quantitative"}}, "title": "Receitas Mensais (2025)", "$schema": "https://vega.github.io/schema/vega-lite/v4.17.0.json", "datasets": {"data-5d9c636f007e0c8b368723226a454848": [{"M\u00eas": "jan./2025", "Total_Receitas": 0.0}, {"M\u00eas": "fev./2025", "Total_Receitas": 0.0}, {"M\u00eas": "mar./2025", "Total_Receitas": 0.0}, {"M\u00eas": "abr./2025", "Total_Receitas": 0.0}, {"M\u00eas": "mai./2025", "Total_Receitas": 0.0}, {"M\u00eas": "jun./2025", "Total_Receitas": 0.0}, {"M\u00eas": "jul./2025", "Total_Receitas": 0.0}, {"M\u00eas": "ago./2025", "Total_Receitas": 773500.0}, {"M\u00eas": "set./2025", "Total_Receitas": 1481270.0}, {"M\u00eas": "out./2025", "Total_Receitas": 1840000.0}, {"M\u00eas": "nov./2025", "Total_Receitas": 0.0}, {"M\u00eas": "dez./2025", "Total_Receitas": 0.0}]}}
+        vegaEmbed('#bar_chart_revenues', barSpecRevenues, { "actions": false });
+    </script>
+</body>
+</html>
